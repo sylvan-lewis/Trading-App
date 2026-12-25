@@ -1,20 +1,8 @@
-import { useState, useEffect } from "react";
 import { Table, Button } from "antd";
 import { DeleteOutlined } from "@ant-design/icons";
-import TraderListData from "./TraderListData.json";
 import "./TraderList.css";
 
-function TraderList() {
-  const [dataSource, setDataSource] = useState([]);
-
-  useEffect(() => {
-    setDataSource(TraderListData);
-  }, []);
-
-  const handleDelete = (id) => {
-    setDataSource((prev) => prev.filter((trader) => trader.id !== id));
-  };
-
+function TraderList({ dataSource, onTraderDeleteClick }) {
   const columns = [
     {
       title: "First Name",
@@ -49,7 +37,7 @@ function TraderList() {
           danger
           type="text"
           icon={<DeleteOutlined />}
-          onClick={() => handleDelete(record.id)}
+          onClick={() => onTraderDeleteClick(record.id)}
         >
           Delete
         </Button>
