@@ -1,0 +1,29 @@
+[
+  {
+    "key": "1",
+    "id": 1,
+    "firstName": "Jane",
+    "lastName": "Doe",
+    "email": "jane.doe@example.com",
+    "dob": "1992-05-14",
+    "country": "Canada"
+  },
+  {
+    "key": "2",
+    "id": 2,
+    "firstName": "John",
+    "lastName": "Smith",
+    "email": "john.smith@example.com",
+    "dob": "1988-11-23",
+    "country": "USA"
+  },
+  {
+    "key": "3",
+    "id": 3,
+    "firstName": "Alice",
+    "lastName": "Johnson",
+    "email": "alice.j@example.com",
+    "dob": "1995-02-08",
+    "country": "UK"
+  }
+]
