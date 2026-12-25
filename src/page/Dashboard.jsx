@@ -1,29 +1,63 @@
-import { useState } from "react";
-import { Button, Modal, Form, Input } from "antd";
+import { useState, useEffect } from "react";
+import axios from "axios";
+import { Button, Modal, Form, Input, message } from "antd";
 import TraderList from "../component/TraderList/TraderList";
 import TraderListData from "../component/TraderList/TraderListData.json";
+import { tradersUrl, createTraderUrl, deleteTraderUrl } from "../util/constant";
 
 function Dashboard() {
-  const [traders, setTraders] = useState(TraderListData);
+  const [traders, setTraders] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = Form.useForm();
 
-  const onTraderDelete = (id) => {
+  // 1. GET - Fetch all traders on mount
+  const getTraders = async () => {
+    try {
+      const response = await axios.get(tradersUrl);
+      const formatted = response.data.map((t) => ({ ...t, key: String(t.id) }));
+      setTraders(formatted);
+    } catch (error) {
+      console.warn("Backend not reachable, loading mock traders:", error.message);
+      setTraders(TraderListData);
+    }
+  };
+
+  useEffect(() => {
+    getTraders();
+  }, []);
+
+  // 2. DELETE - Remove a trader
+  const onTraderDelete = async (id) => {
+    try {
+      await axios.delete(`${deleteTraderUrl}/${id}`);
+      message.success("Trader deleted");
+    } catch (error) {
+      console.warn("Backend not reachable, deleting locally:", error.message);
+    }
     setTraders((prev) => prev.filter((trader) => trader.id !== id));
   };
 
-  const handleAddTrader = (values) => {
-    const newId = traders.length ? Math.max(...traders.map((t) => t.id)) + 1 : 1;
+  // 3. POST - Create a new trader
+  const handleAddTrader = async (values) => {
     const newTrader = {
-      key: String(newId),
-      id: newId,
       firstName: values.firstName,
       lastName: values.lastName,
       email: values.email,
       dob: values.dob,
       country: values.country,
     };
-    setTraders((prev) => [...prev, newTrader]);
+
+    try {
+      const response = await axios.post(createTraderUrl, newTrader);
+      const saved = { ...response.data, key: String(response.data.id) };
+      setTraders((prev) => [...prev, saved]);
+      message.success("Trader created");
+    } catch (error) {
+      console.warn("Backend not reachable, adding locally:", error.message);
+      const newId = traders.length ? Math.max(...traders.map((t) => t.id)) + 1 : 1;
+      setTraders((prev) => [...prev, { ...newTrader, id: newId, key: String(newId) }]);
+    }
+
     form.resetFields();
     setIsModalOpen(false);
   };

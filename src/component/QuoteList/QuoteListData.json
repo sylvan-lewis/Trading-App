@@ -1,0 +1,38 @@
+[
+  {
+    "key": "AAPL",
+    "ticker": "AAPL",
+    "lastPrice": 235.42,
+    "bidPrice": 235.38,
+    "bidSize": 120,
+    "askPrice": 235.45,
+    "askSize": 80
+  },
+  {
+    "key": "MSFT",
+    "ticker": "MSFT",
+    "lastPrice": 441.15,
+    "bidPrice": 441.02,
+    "bidSize": 60,
+    "askPrice": 441.20,
+    "askSize": 95
+  },
+  {
+    "key": "NVDA",
+    "ticker": "NVDA",
+    "lastPrice": 138.80,
+    "bidPrice": 138.75,
+    "bidSize": 300,
+    "askPrice": 138.85,
+    "askSize": 250
+  },
+  {
+    "key": "GOOGL",
+    "ticker": "GOOGL",
+    "lastPrice": 192.64,
+    "bidPrice": 192.60,
+    "bidSize": 150,
+    "askPrice": 192.70,
+    "askSize": 110
+  }
+]
