@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
-import { Button, Modal, Form, Input, message } from "antd";
+import { Button, Modal, Form, Input, DatePicker, message } from "antd";
 import TraderList from "../component/TraderList/TraderList";
 import TraderListData from "../component/TraderList/TraderListData.json";
 import { tradersUrl, createTraderUrl, deleteTraderUrl } from "../util/constant";
@@ -38,13 +38,13 @@ function Dashboard() {
   };
 
   // 3. POST - Create a new trader
-  const handleAddTrader = async (values) => {
+const handleAddTrader = async (values) => {
     const newTrader = {
-      firstName: values.firstName,
-      lastName: values.lastName,
-      email: values.email,
-      dob: values.dob,
-      country: values.country,
+      firstName: values.firstName.trim(),
+      lastName: values.lastName.trim(),
+      email: values.email.trim(),
+      dob: values.dob.format("YYYY-MM-DD"),
+      country: values.country.trim(),
     };
 
     try {
@@ -80,24 +80,64 @@ function Dashboard() {
           form.resetFields();
           setIsModalOpen(false);
         }}
-        onOk={() => form.submit()}
+        onOk={() => {
+          form
+            .validateFields()
+            .then((values) => {
+              handleAddTrader(values);
+            })
+            .catch((info) => {
+              console.warn("Validate Failed:", info);
+            });
+        }}
         okText="Submit"
       >
-        <Form form={form} layout="vertical" onFinish={handleAddTrader}>
-          <Form.Item name="firstName" label="First Name" rules={[{ required: true }]}>
-            <Input />
+        <Form form={form} layout="vertical">
+          <Form.Item
+            name="firstName"
+            label="First Name"
+            rules={[
+              { required: true, whitespace: true, message: "First name is required" },
+            ]}
+          >
+            <Input placeholder="Jane" />
           </Form.Item>
-          <Form.Item name="lastName" label="Last Name" rules={[{ required: true }]}>
-            <Input />
+          <Form.Item
+            name="lastName"
+            label="Last Name"
+            rules={[
+              { required: true, whitespace: true, message: "Last name is required" },
+            ]}
+          >
+            <Input placeholder="Doe" />
           </Form.Item>
-          <Form.Item name="email" label="Email" rules={[{ required: true, type: "email" }]}>
-            <Input />
+          <Form.Item
+            name="email"
+            label="Email"
+            rules={[
+              { required: true, message: "Email is required" },
+              { type: "email", message: "Please enter a valid email address" },
+            ]}
+          >
+            <Input placeholder="jane.doe@example.com" />
           </Form.Item>
-          <Form.Item name="dob" label="Date of Birth" rules={[{ required: true }]}>
-            <Input placeholder="YYYY-MM-DD" />
+          <Form.Item
+            name="dob"
+            label="Date of Birth"
+            rules={[
+              { required: true, message: "Date of birth is required" },
+            ]}
+          >
+            <DatePicker style={{ width: "100%" }} format="YYYY-MM-DD" />
           </Form.Item>
-          <Form.Item name="country" label="Country" rules={[{ required: true }]}>
-            <Input />
+          <Form.Item
+            name="country"
+            label="Country"
+            rules={[
+              { required: true, whitespace: true, message: "Country is required" },
+            ]}
+          >
+            <Input placeholder="Canada" />
           </Form.Item>
         </Form>
       </Modal>

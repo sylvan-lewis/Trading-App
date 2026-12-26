@@ -106,24 +106,32 @@ function TraderAccount() {
           form.resetFields();
           setActionType(null);
         }}
-        onOk={() => form.submit()}
-        okText="Confirm"
+        onOk={() => {
+          form
+            .validateFields()
+            .then((values) => {
+              const amount = Number(values.amount);
+              handleTransaction({ amount });
+            })
+            .catch((info) => {
+              console.warn("Validate Failed:", info);
+            });
+        }}
+        okText="Submit"
       >
-        <Form form={form} layout="vertical" onFinish={handleTransaction}>
+        <Form form={form} layout="vertical">
           <Form.Item
             name="amount"
             label="Amount (USD)"
             rules={[
-              { required: true, message: "Please enter an amount" },
-              { type: "number", min: 0.01, message: "Amount must be greater than 0" },
+              {
+                required: true,
+                pattern: /^[1-9][0-9]*$/,
+                message: "Amount has to be a whole number greater than 0.",
+              },
             ]}
           >
-            <InputNumber
-              style={{ width: "100%" }}
-              prefix="$"
-              precision={2}
-              placeholder="0.00"
-            />
+            <Input allowClear={false} placeholder="100" />
           </Form.Item>
         </Form>
       </Modal>
