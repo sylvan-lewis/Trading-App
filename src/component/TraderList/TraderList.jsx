@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Table, Button } from "antd";
 import { DeleteOutlined } from "@ant-design/icons";
 import "./TraderList.css";
@@ -8,6 +9,7 @@ function TraderList({ dataSource, onTraderDeleteClick }) {
       title: "First Name",
       dataIndex: "firstName",
       key: "firstName",
+      render: (text, record) => <Link to={`/trader/${record.id}`}>{text}</Link>,
     },
     {
       title: "Last Name",
